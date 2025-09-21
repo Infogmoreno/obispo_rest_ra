@@ -1,0 +1,335 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+    <script src="https://supereggbert.github.io/aframe-htmlembed-component/dist/build.js"></script>
+    <script src="https://unpkg.com/super-hands/dist/super-hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.1.0/dist/aframe-physics-system.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@^4.1.1/dist/aframe-event-set-component.min.js"></script>
+
+    <style>
+            body{
+               width: 98%;
+               height: auto;
+               z-index: 0;
+                }
+
+            #btn_cartdanios{
+                  background-color: #be8b77 ;
+                  opacity:1;
+                  border: none;
+                  color: white;
+                  padding: 10px;
+                  text-align: center;
+                  text-decoration: none;
+                  display: inline-block;
+                  font-size: 10px;
+                  font-family:Arial;
+                  margin: 15px 5px;
+                  cursor: pointer;
+                  border-radius: 6px;
+                  border: none;
+                  }
+                #btn_cartdanios:hover{
+                  opacity:0.5;
+                }
+              #btn_antes{
+                  background-color: #be8b77 ;
+                  opacity:1;
+                  border: none;
+                  color: white;
+                  padding: 10px;
+                  text-align: center;
+                  text-decoration: none;
+                  display: inline-block;
+                  font-size: 10px;
+                  font-family:Arial;
+                  margin: 5px 5px;
+                  cursor: pointer;
+                  border-radius: 6px;
+                  border: none;
+                  }
+                #btn_antes:hover{
+                  opacity:0.5;
+                }
+
+            #btn_despues{
+                  background-color: #be8b77 ;
+                  opacity:1;
+                  border: none;
+                  color: white;
+                  padding: 10px;
+                  text-align: center;
+                  text-decoration: none;
+                  display: inline-block;
+                  font-size: 10px;
+                  font-family:Arial;
+                  margin: 15px 5px;
+                  cursor: pointer;
+                  border-radius: 6px;
+                  border: none;
+                  }
+                #btn_despues:hover{
+                  opacity:0.5;
+                }
+
+                #btn_fichatecnica{
+                  background-color: #be8b77 ;
+                  opacity:1;
+                  border: none;
+                  color: white;
+                  padding: 10px;
+                  text-align: center;
+                  text-decoration: none;
+                  display: inline-block;
+                  font-size: 10px;
+                  font-family:Arial;
+                  margin: 15px 5px;
+                  cursor: pointer;
+                  border-radius: 6px;
+                  border: none;
+                  }
+                #btn_fichatecnica:hover{
+                  opacity:0.5;
+                }
+
+
+            #overlay {
+                display: inline;
+              }
+              /* Show the DOM Overlay element while active (:xr-overlay pseudoclass) */
+              #overlay:xr-overlay {
+                display: inline;
+              }
+
+
+
+
+      .button {
+      	display: inline-block;
+      	border-radius: 4px;
+      	background-color: #B7A786 ;
+      	color: white;
+        font-size: 10px;
+        font-family: Roboto;
+        padding: 13px;
+        margin: 4px;
+        width: 40px;
+        height: 20px;
+
+      }
+      .button:hover{
+
+      	opacity: 0.4;
+      }
+    
+    </style>
+    <script>
+      /* global AFRAME */
+      AFRAME.registerComponent("play-on-click", {
+        init: function () {
+          this.onClick = this.onClick.bind(this);
+        },
+        play: function () {
+          document.querySelector('#btn_limpieza').addEventListener("click", this.onClick);
+        },
+        pause: function () {
+          document.querySelector('#btn_antes').removeEventListener("click", this.onClick);          
+        },
+        onClick: function (evt) {
+          var videoEl = this.el.getAttribute("material").src;
+          if (!videoEl) {
+            return;
+          }
+          this.el.object3D.visible = true;
+          videoEl.play();
+        },
+      });
+    </script>
+  </head>
+  <body>
+    <a-scene
+      renderer="antialias: true;
+                   colorManagement: true;
+                   sortObjects: true;
+                   logarithmicDepthBuffer: true;
+                   physicallyCorrectLights: false;
+                   toneMapping: AgX;
+                   maxCanvasWidth: 1680;
+                   maxCanvasHeight: 1050;
+                   exposure: 1"
+      light="defaultLightsEnabled: false"     
+      webxr="requiredFeatures: hit-test,local-floor;
+                optionalFeatures: dom-overlay,unbounded;
+                overlayElement: #overlay;"
+      shadow="type: pcfsoft"
+     reflection="directionalLight:#light_directional"
+     
+      ar-cursor>
+      <a-entity cursor="rayorigin: mouse;" raycaster="objects: [button];"></a-entity>
+      
+      <a-assets>       
+        <a-asset-item
+          id="Obra"
+          src="assets/sin_reintegrar.glb"          
+        ></a-asset-item>
+
+        <a-asset-item
+          id="reintegracion"
+          src="assets/reintegr.glb"          
+        ></a-asset-item>
+         
+        <a-asset-item
+          id="cartografiadanios"
+          src="assets/perdidas.glb"          
+        ></a-asset-item>
+
+        <a-asset-item
+          id="ficha_tecnica"
+          src="assets/Santo_FichaTecnica.glb"          
+        ></a-asset-item>
+       
+       
+      </a-assets>
+
+      <a-entity id="grupocuadro"> 
+         
+          <a-entity 
+            id="obra_actual"
+            gltf-model="#Obra"
+            position="0 1 -1.215"
+            scale="1 1 1"
+            visible="true">
+          </a-entity>
+
+          <a-entity 
+            id="obra_restaurada"
+            gltf-model="#reintegracion"
+            position="0 1 -1.215"
+            scale="1 1 1"
+            visible="false">
+          </a-entity>
+
+          <a-entity 
+            id="cartogr_danios"
+            gltf-model="#cartografiadanios"
+            position="0 1 -1.215"
+            scale="1 1 1"
+            visible="false">
+          </a-entity>
+
+          <a-entity 
+            id="fichatec"
+            gltf-model="#ficha_tecnica"
+            position="-0.239 1 -1.215"
+            scale="1 1 1"
+            visible="false">
+          </a-entity>
+            
+      </a-entity>      
+     
+     </a-entity>
+
+      <a-entity
+        id="light_ambient"
+        light="type: hemisphere; intensity:0.9"
+        position="0 1 1"
+      ></a-entity>
+      <a-entity
+        id="light_directional"
+        light="type: directional; target:#grupocuadro; intensity: 3; castShadow: true"
+        position="5.6 5.2 -1"
+        auto-shadow-cam
+      ></a-entity>
+
+      <a-entity 
+        camera 
+        look-controls 
+        position="0 1.6 0">
+        <a-entity
+          cursor="fuse: true; fuseTimeout: 500; rayorigin: mouse"
+          position="0 0 -0.3"
+          geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003"
+          material="color: red; shader: flat; opacity: 0"
+        >
+        </a-entity>
+      </a-entity>
+    </a-scene>
+
+    <div id="overlay">
+      <div
+        id="botones"
+        class="botones"
+        style="
+          position: fixed;
+          bottom: 5%;
+          left: 0;
+          width: 100%;
+          text-align: center;
+          z-index: 10;
+        "
+      >
+                
+        <button id="btn_antes" class="boton">estado inicial</button>
+        <button id="btn_despues" class="boton">reintegración</button>
+        <button id="btn_cartdanios" class="boton">mapa de daños</button>
+        <button id="btn_fichatecnica" class="boton">ficha técnica</button>
+        
+      </div>
+    </div>
+
+    <script>
+      
+      const btn_antes = document.querySelector("#btn_antes");
+      const btn_despues = document.querySelector("#btn_despues");
+      const btn_cart_danios = document.querySelector("#btn_cartdanios");
+      const btn_fichatecnica = document.querySelector("#btn_fichatecnica");
+
+      
+      const cuadroantes = document.querySelector("#obra_actual");
+      const cuadrodespues = document.querySelector("#obra_restaurada");
+      const cartografia = document.querySelector("#cartogr_danios");
+      const ficha_tecnica = document.querySelector("#fichatec");
+      
+     
+      
+      btn_antes.addEventListener("click", function (){       
+        cuadroantes.setAttribute("visible", true);
+        cuadrodespues.setAttribute("visible", false);
+        cartografia.setAttribute("visible", false);
+        ficha_tecnica.setAttribute("visible", false);
+      })
+
+      btn_despues.addEventListener("click", function (){        
+        cuadroantes.setAttribute("visible", false);
+        cuadrodespues.setAttribute("visible", true);
+        cartografia.setAttribute("visible", false);
+        ficha_tecnica.setAttribute("visible", false);
+      })
+
+       btn_cart_danios.addEventListener("click", function (){
+        cuadroantes.setAttribute("visible", false);
+        cuadrodespues.setAttribute("visible", false);
+        cartografia.setAttribute("visible", true);
+        ficha_tecnica.setAttribute("visible", false);
+      })
+
+       btn_fichatecnica.addEventListener("click", function (){
+        cuadroantes.setAttribute("visible", false);
+        cuadrodespues.setAttribute("visible", false);
+        cartografia.setAttribute("visible", false);
+        ficha_tecnica.setAttribute("visible", true);
+      })
+
+      btn_antes.addEventListener("beforexrselect", (e) => {
+        e.preventDefault();
+      });
+       btn_despues.addEventListener("beforexrselect", (e) => {
+        e.preventDefault();
+      });
+       btn_cart_danios.addEventListener("beforexrselect", (e) => {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>
